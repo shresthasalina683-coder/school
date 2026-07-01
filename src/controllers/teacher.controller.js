@@ -24,7 +24,9 @@ res.status(404).json({
     date:null,
    });
    return;
-}
+};
+   
+   
 
 res.status(200).json({
    message: "teacher by id ${id} fetched",
@@ -32,6 +34,7 @@ res.status(200).json({
     date:null,
 });
 };
+
 
 export const create = (req, res) =>{
    

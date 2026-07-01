@@ -3,6 +3,12 @@ import { create, getAll, getById, remove, update } from "../controllers/teacher.
 
 const router = express.Router();
 
+const mid = (req, res, next) => {
+    console.log("get all teachers mid");
+    next();
+};
+
+
 
 //crud teachers
 //getAll

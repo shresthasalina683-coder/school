@@ -11,20 +11,24 @@ export const getAll = (req, res) =>{
    });
 };
 
-export const getById = (req, res) =>{
+export const getById = (req, res, next) =>{
 
    const {id} = req.params;
 
    const student = students.find((student) => student._id === Number(id));
 
    if(!student){
-res.status(404).json({
-    message: "student not found",
-    success: true,
-    date:null,
-   });
+// res.status(404).json({
+//     message: "student not found",
+//     success: true,
+//     date:null,
+//    });
+next({
+   message: "student not found",
+   statusCode: 404,
+});
    return;
-}
+};
 
 res.status(200).json({
    message: "student by id ${id} fetched",
